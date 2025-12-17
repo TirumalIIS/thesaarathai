@@ -1,0 +1,121 @@
+<!-- <section class="news-hero">
+  <div class="news-hero-bg"></div>
+  <div class="container news-hero-content">
+    <div class="d-flex align-items-center mb-3">
+      <div class="icon-pill me-3">
+        <i class="bi bi-graph-up"></i>
+      </div>
+      <div>
+        <h2 class="h4 mb-1">News Feed</h2>
+        <p class="text-muted mb-0 small">Stay updated with the latest stories</p>
+      </div>
+    </div>
+
+  
+    <div class="mb-4">
+      <div class="btn-group category-group" role="group">
+        <button
+          type="button"
+          class="btn category-pill"
+          *ngFor="let cat of categories"
+          [class.active]="cat === activeCategory"
+          (click)="setCategory(cat)">
+          {{ cat }}
+        </button>
+      </div>
+    </div>
+
+    
+    <div class="row g-4">
+      <div class="col-md-6 col-xl-4" *ngFor="let article of filteredArticles">
+        <div class="card news-card h-100 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="news-icon" [ngClass]="article.colorClass">
+                <i class="bi bi-file-earmark-text"></i>
+              </div>
+              <span class="badge badge-soft">
+                {{ article.category }}
+              </span>
+            </div>
+
+            <h5 class="card-title mb-2 text-title">
+              {{ article.title }}
+            </h5>
+            <p class="card-text text-muted small mb-4">
+              {{ article.summary }}
+            </p>
+
+       
+            <div class="d-flex justify-content-between align-items-center small text-muted">
+              <a class="source-link d-inline-flex align-items-center gap-2 text-decoration-none" [href]="'https://' + article.source" target="_blank" rel="noopener">
+                {{ article.source }}
+                <i class="bi bi-box-arrow-up-right"></i>
+              </a>
+            
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ -->
+<section class="news-hero">
+  <div class="news-hero-bg"></div>
+  <div class="container news-hero-content">
+
+    <!-- Loader -->
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border"></div>
+      <p class="mt-2">Loading news...</p>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="btn-group category-group mb-4" role="group" *ngIf="!loading">
+      <button
+        *ngFor="let cat of categories"
+        type="button"
+        class="btn category-pill"
+        [class.active]="cat === activeCategory"
+        (click)="setCategory(cat)">
+        {{ cat }}
+      </button>
+    </div>
+
+    <!-- News Cards -->
+    <div class="row g-4" *ngIf="!loading">
+      <div class="col-md-6 col-xl-4" *ngFor="let article of articles">
+        <div class="card news-card h-100 shadow-sm">
+          <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="news-icon" [ngClass]="article.colorClass">
+                <i class="bi bi-file-earmark-text"></i>
+              </div>
+              <span class="badge badge-soft">{{ article.category }}</span>
+            </div>
+
+            <h5 class="card-title mb-2">{{ article.title }}</h5>
+
+            <p class="card-text text-muted small mb-4">{{ article.summary }}</p>
+
+            <div class="d-flex justify-content-between align-items-center small text-muted">
+              <a class="source-link d-inline-flex align-items-center gap-2"
+                [href]="article.url"
+                target="_blank"
+                rel="noopener">
+                {{ article.source }}
+                <i class="bi bi-box-arrow-up-right"></i>
+              </a>
+
+              <span>{{ article.timeAgo }}</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

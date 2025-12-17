@@ -1,0 +1,112 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 48px;
+  background: linear-gradient(90deg, #ffffff 0%, #fff7ed 55%, #ffffff 100%);
+  border-bottom: 1px solid #e7ebf0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.logo .brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  text-decoration: none;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1f2b3d;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.brand-accent {
+  /* color: #FFA500; */
+   color:#FFA500;
+}
+
+.nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav li {
+  position: relative;
+}
+
+.nav a {
+  position: relative;
+  display: inline-block;
+  padding: 4px 0;
+  text-decoration: none;
+  color: #2e3c50;
+  font-weight: 600;
+  font-size: 18px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 3px;
+  /* background-color: #d57a00;  */
+  background-color:  #FFA500;
+  transition: width 0.2s ease;
+}
+
+.nav a:hover {
+  /* color: #d57a00; */
+  color:#FFA500;
+}
+
+.nav a:hover::after,
+.nav li.active a::after {
+  width: 100%;
+}
+
+.nav li.active a {
+  /* color: #d57a00;  */
+   color:#FFA500 ;
+}
+
+.user-area {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 150px;
+  color: #2e3c50;
+  font-weight: 600;
+}
+
+.login-link {
+  text-decoration: none;
+  color: #2e3c50;
+  font-weight: 600;
+}
+
+.login-link:hover {
+  /* color: #d57a00; */
+   color:#FFA500 ;
+}
+
+.nav-item .nav-link {
+  color: #2e3c50;
+  font-weight: 600;
+}
+
+.nav-item .nav-link:hover {
+  /* color: #d57a00; */
+   color:#FFA500 ;
+}

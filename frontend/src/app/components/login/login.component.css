@@ -1,0 +1,64 @@
+:host {
+  display: block;
+}
+
+.login-shell {
+  min-height: 100vh;
+  /* background: radial-gradient(circle at 15% 20%, #fff2d7 0%, #ffe4be 35%, #fff9f0 60%, #ffffff 100%); */
+   background: radial-gradient(circle at 15% 20%, #ffffff 0%, #fff9f0 35%, #ffe4be 60%, #fff2d7 100%);
+}
+
+.login-card {
+  border-radius: 16px;
+  background: #fffaf4;
+  border: 1px solid #ffe1bd;
+}
+
+.accent-badge {
+  background: rgba(255, 138, 0, 0.1);
+  color: #e56c00;
+  border: 1px solid rgba(229, 108, 0, 0.25);
+}
+
+.text-orange {
+  color: #e56c00;
+}
+
+.feature-chip {
+  padding: 0.35rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 138, 0, 0.06);
+}
+
+.feature-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff9b2a, #ff7a00);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(255, 122, 0, 0.25);
+}
+
+.btn-orange {
+  background: linear-gradient(135deg, #ff9b2a, #ff6b00);
+  border: none;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(255, 122, 0, 0.35);
+}
+
+.btn-orange:hover {
+  background: linear-gradient(135deg, #ff7a00, #ff6b00);
+  color: #fff;
+}
+
+.link-orange {
+  color: #e56c00;
+  text-decoration: none;
+}
+
+.link-orange:hover {
+  color: #c95d00;
+  text-decoration: underline;
+}

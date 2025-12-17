@@ -1,0 +1,13 @@
+{
+    email bhargav_gangapuram@integeritsolutions.com
+}
+
+thesaarathiai.integeritsolutions.com {
+    encode gzip
+    reverse_proxy frontend:80
+}
+
+thesaarathiaiapi.integeritsolutions.com {
+    encode gzip
+    reverse_proxy backend:8000
+}

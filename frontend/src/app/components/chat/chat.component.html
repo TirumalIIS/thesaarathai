@@ -1,0 +1,263 @@
+<!-- <div class="chat-container vh-100 d-flex">
+
+  <div class="sidebar bg-secondary border-end p-3" style="width: 300px;">
+    <button class="btn btn-primary w-100 mb-3" (click)="newChat()">New Chat</button>
+    <h5 class="mb-3">Chat History</h5>
+    <div class="chat-history">
+      <div *ngFor="let session of chatHistory" class="chat-session mb-2 p-2 border rounded">
+        <div class="fw-bold">{{ session.title }}</div>
+        <div class="small text-muted">{{ session.date | date:'short' }}</div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="main-chat flex-grow-1 d-flex flex-column">
+
+    <div class="chat-header bg-white border-bottom p-3 d-flex align-items-center">
+      <img src="https://randomuser.me/api/portraits/lego/1.jpg" alt="Saarathi AI" class="rounded-circle me-3" width="40">
+      <div>
+        <h5 class="mb-0">Saarathi AI</h5>
+        <small class="text-muted">Online</small>
+      </div>
+    </div>
+
+    <div class="messages flex-grow-1 p-3 overflow-auto bg-white">
+      <div class="message-container">
+        <div *ngIf="messages.length === 0" class="welcome-message text-center py-5">
+          <h2>Welcome to Saarathi AI</h2>
+          <p>Your smart personal advisor. Ask me anything!</p>
+        </div>
+        <div *ngFor="let message of messages" class="message mb-3" [ngClass]="{'d-flex justify-content-end': message.sender === 'You', 'd-flex': message.sender !== 'You'}">
+          <div *ngIf="message.sender !== 'You'" class="flex-shrink-0 me-2">
+            <img src="https://randomuser.me/api/portraits/lego/1.jpg" alt="AI" class="rounded-circle shadow-sm" width="36">
+          </div>
+          <div class="message-content">
+            <div class="message-bubble shadow-sm" [ngClass]="{'bg-primary text-white': message.sender === 'You', 'bg-light': message.sender !== 'You'}">
+              {{ message.text }}
+            </div>
+            <div class="small text-muted mt-1" [ngClass]="{'text-end': message.sender === 'You'}">{{ message.timestamp | date:'shortTime' }}</div>
+          </div>
+          <div *ngIf="message.sender === 'You'" class="flex-shrink-0 ms-2">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="rounded-circle shadow-sm" width="36">
+          </div>
+        </div>
+      </div>
+    </div>
+
+ 
+    <div class="chat-input bg-white border-top p-3">
+      <form (ngSubmit)="sendMessage()" class="d-flex gap-2">
+        <input type="text" [(ngModel)]="newMessage" name="newMessage" class="form-control rounded-pill" placeholder="Type your message..." />
+        <button class="btn btn-primary rounded-pill px-4" type="submit">
+          <i class="bi bi-send"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+</div> -->
+
+ <!-- <div class="main-wrapper">
+  
+    <div class="sidebar">
+      <h4>Chat History</h4>
+      <a href="#" class="new-chat-btn" tabindex="0" role="button" aria-label="Start new chat">
+        <i class="fa-solid fa-plus"></i> New Chat
+      </a>
+      <div class="chat-history-item mb-3">
+        <strong>Morning Wellness Check</strong><br />
+        <small>Today</small>
+      </div>
+      <div class="chat-history-item mb-3">
+        <strong>Study Plan Discussion</strong><br />
+        <small>Yesterday</small>
+      </div>
+      <div class="chat-history-item">
+        <strong>Health Goals Setup</strong><br />
+        <small>2 days ago</small>
+      </div>
+    </div>
+
+   
+    <div class="chat-area d-flex flex-column">
+      <div class="chat-header mb-4">
+        <div class="chat-profile-icon">S</div>
+        <div class="d-flex flex-column">
+          <h5>Saarathi AI</h5>
+          <span class="subtitle">Always here to help</span>
+        </div>
+      </div>
+
+      <div class="chat-content flex-grow-1">
+        <div class="chat-message">
+          Hello! I'm Saarathi, your personal AI companion. How can I help you today?
+          <div class="timestamp">19:14</div>
+        </div>
+      </div>
+
+    
+      <form class="chat-input d-flex align-items-center mt-3" onsubmit="return false;">
+      <button type="button" class="icon-button" aria-label="Add attachment">
+        <i class="fa-solid fa-paperclip"></i>
+      </button>
+     
+      <input type="text" placeholder="Type your message..." aria-label="Type your message" class="flex-grow-1 mx-2" />
+      <button type="button" class="icon-button" aria-label="Voice input">
+        <i class="fa-solid fa-microphone"></i>
+      </button>
+      <button type="submit" aria-label="Send message">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </form>
+
+    </div>
+  </div> -->
+
+
+<!-- <div class="bg-grey">
+    <section class="saarathi-chat container my-4">
+      <div class="d-flex align-items-center mb-3">
+        <div class="chat-icon me-3">
+          <i class="bi bi-chat-dots"></i>
+        </div>
+        <div>
+          <h5 class="mb-0">Chat with Saarathi AI</h5>
+          <small class="text-muted">Your personal productivity assistant</small>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-8">
+          <div class="card chat-card p-3">
+            <p class="mb-0">
+              Hello! I'm Saarathi AI, your personal productivity assistant. I can help you plan your day,
+              find learning resources, provide career advice, and boost your productivity. How can I assist you today?
+            </p>
+          </div>
+          <div class="timestamp">Just now</div>
+
+          <div class="mt-3 d-flex flex-wrap gap-2">
+            <button class="btn chip-btn">Help me plan my day</button>
+            <button class="btn chip-btn">Find learning resources</button>
+            <button class="btn chip-btn">Career advice</button>
+            <button class="btn chip-btn">Productivity tips</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <div class="input-group saarathi-input-group">
+          <input type="text" class="form-control chat-input" placeholder="Ask me anything..." />
+          <button class="btn send-btn" type="button">&#10148;</button>
+        </div>
+        <div class="input-hint">
+          Press Enter to send, Shift + Enter for new line
+        </div>
+      </div>
+    </section>
+</div> -->
+
+
+  <section class="saarathi-chat container my-4">
+    <!-- Title row -->
+    <div class="d-flex align-items-center mb-3">
+      <div class="chat-icon me-3">
+        <i class="bi bi-chat-dots"></i>
+      </div>
+      <div>
+        <h5 class="mb-0">Chat with Saarathi AI</h5>
+        <small class="text-muted">Your personal productivity assistant</small>
+      </div>
+    </div>
+
+    <!-- Message list -->
+    <div class="row">
+      <div class="col-lg-12">
+        <div *ngIf="isLoadingHistory" class="alert alert-info" role="status">
+          Loading your previous chats...
+        </div>
+        <div *ngIf="!isLoadingHistory && historyError" class="alert alert-warning" role="alert">
+          {{ historyError }}
+        </div>
+        <div *ngIf="!isLoadingHistory && !historyError && messages.length === 0" class="card chat-card p-3 mb-3">
+          <strong>Welcome back</strong>
+          <p class="mb-0 text-muted">No previous conversations yet. Ask me anything to start a chat.</p>
+        </div>
+
+        <div *ngFor="let msg of messages"
+             class="message-row mb-3"
+             [ngClass]="{
+               'ai-answer': msg.sender === 'Saarathi AI',
+               'user-question': msg.sender === 'You'
+             }">
+          <div class="message-shell d-flex align-items-start gap-2">
+            <div class="avatar-circle"
+                 [ngClass]="{
+                   'ai-avatar': msg.sender === 'Saarathi AI',
+                   'user-avatar': msg.sender === 'You'
+                 }">
+              {{ msg.sender === 'Saarathi AI' ? 'S.A.I' : 'You' }}
+            </div>
+            <div
+              class="card chat-card p-3"
+              [ngClass]="{
+                'ai-card': msg.sender === 'Saarathi AI',
+                'user-card': msg.sender === 'You'
+              }"
+            >
+              <strong>{{ msg.sender }}</strong>
+              <p class="mb-0">{{ msg.text }}</p>
+            </div>
+          </div>
+          <div class="timestamp">
+            {{ msg.timestamp | date: 'shortTime' }}
+          </div>
+        </div>
+
+        <!-- Quick chips -->
+        <div class="mt-3 d-flex flex-wrap gap-2">
+          <button class="btn chip-btn" type="button"
+                  (click)="sendQuick('Help me plan my day')">
+            Help me plan my day
+          </button>
+          <button class="btn chip-btn" type="button"
+                  (click)="sendQuick('Find learning resources')">
+            Find learning resources
+          </button>
+          <button class="btn chip-btn" type="button"
+                  (click)="sendQuick('Career advice')">
+            Career advice
+          </button>
+          <button class="btn chip-btn" type="button"
+                  (click)="sendQuick('Productivity tips')">
+            Productivity tips
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input area -->
+     <div class="mt-4">
+      <div class="input-group saarathi-input-group">
+        <input
+          type="text"
+          class="form-control chat-input"
+          placeholder="Ask me anything..."
+          [(ngModel)]="newMessage"
+          (keyup.enter)="sendMessage()"
+        />
+        <button
+          class="btn send-btn"
+          type="button"
+          (click)="sendMessage()"
+          [disabled]="isSending"
+        >
+          &#10148;
+        </button>
+      </div>
+      <div class="input-hint">
+        Press Enter to send, Shift + Enter for new line
+      </div>
+    </div> 
+  </section>
+

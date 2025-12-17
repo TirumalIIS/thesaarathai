@@ -1,0 +1,147 @@
+.saarathi-chat {
+  /* background: #fdf7ee; */
+  border-radius: 16px;
+  padding: 24px 24px 20px;
+}
+
+.saarathi-chat .chat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #ff8a00;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.saarathi-chat .chat-card {
+  border-radius: 18px;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); 
+  background: #fdf7ee;
+  
+}
+
+.saarathi-chat .chat-card p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #444444;
+  
+}
+
+.saarathi-chat .timestamp {
+  font-size: 0.75rem;
+  color: #888888;
+  margin-top: 0.35rem;
+}
+
+.saarathi-chat .message-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 100%;
+}
+
+.saarathi-chat .message-row.ai-answer {
+  align-items: flex-end;
+}
+
+.saarathi-chat .message-row.ai-answer .timestamp {
+  text-align: right;
+}
+
+.saarathi-chat .message-row.user-question {
+  align-items: flex-start;
+}
+
+.saarathi-chat .message-shell {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.saarathi-chat .message-row .chat-card {
+  max-width: 75%;
+}
+
+.saarathi-chat .message-row.ai-answer .message-shell {
+  flex-direction: row-reverse;
+}
+
+.saarathi-chat .avatar-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.saarathi-chat .ai-avatar {
+  background: linear-gradient(135deg, #ff9f40, #ff7a18);
+}
+
+.saarathi-chat .user-avatar {
+  background: linear-gradient(135deg, #ffd8a6, #f9a14a);
+}
+
+.saarathi-chat .message-row .ai-card {
+  background: #ffffff;
+  border: 1px solid #f2e6d9;
+}
+
+.saarathi-chat .message-row .user-card {
+  background: linear-gradient(135deg, #fff4e6, #ffe8d1);
+  border: 1px solid #ffd9a1;
+  color: #3b2a00;
+  box-shadow: 0 6px 18px rgba(255, 138, 0, 0.12);
+}
+
+.saarathi-chat .chip-btn {
+  border-radius: 999px;
+  border: 1px solid #dddddd;
+  background: #fdf7ee;
+  color: #555555;
+  font-size: 0.85rem;
+  padding: 0.35rem 1rem;
+}
+
+/* hover state that approximates lighten(#fdf7ee, 4%) and uses a slightly darker accent */
+.saarathi-chat .chip-btn:hover {
+  border-color: #ff8a00;
+  color: #ff8a00;
+  background: #fff0dd; /* manual lightened version */
+}
+
+.saarathi-chat .saarathi-input-group .chat-input {
+  border-radius: 999px 0 0 999px;
+  border: 1px solid #ff8a00;
+  padding-left: 1.25rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.saarathi-chat .saarathi-input-group .send-btn {
+  border-radius: 0 999px 999px 0;
+  background: #ff8a00;
+  color: #ffffff;
+  border: none;
+  padding-inline: 1.1rem;
+}
+
+.saarathi-chat .saarathi-input-group .send-btn:hover {
+  background: #e67c00; /* manual darken(#ff8a00, ~5%) */
+}
+
+.saarathi-chat .input-hint {
+  font-size: 0.75rem;
+  color: #888888;
+  margin-top: 0.25rem;
+  text-align: center;
+}

@@ -1,0 +1,186 @@
+<section class="summarizer-page">
+  <div class="summarizer-shell">
+    <header class="hero">
+      <div class="title-icon">
+        <i class="bi bi-journal-text"></i>
+      </div>
+      <div class="hero-text">
+        <h1>Document & Text Summarizer</h1>
+        <p class="lede">
+          Upload a document or paste text to get instant AI-powered summaries tailored to your needs.
+        </p>
+      </div>
+    </header>
+
+    <div class="mode-toggle">
+      <button class="toggle" [class.active]="currentMode === 'upload'" (click)="setMode('upload')">
+        <i class="bi bi-cloud-arrow-up"></i>
+        Upload File
+      </button>
+      <button class="toggle" [class.active]="currentMode === 'paste'" (click)="setMode('paste')">
+        <i class="bi bi-clipboard-check"></i>
+        Paste Text
+      </button>
+    </div>
+
+    <section *ngIf="currentMode === 'upload'" class="panel action-card">
+      <div class="card-header">
+        <div class="card-title">
+          <i class="bi bi-folder-symlink"></i>
+          Upload Document
+        </div>
+        <button class="icon-button subtle" type="button" (click)="clearFile()" aria-label="Clear upload">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <input
+        #filePicker
+        type="file"
+        class="file-input"
+        accept=".pdf,.doc,.docx,.txt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
+        (change)="onFileSelected($event)"
+      />
+
+      <div class="dropbox" (click)="filePicker.click()">
+        <i class="bi bi-cloud-upload"></i>
+        <p class="drop-primary">Click to upload or drag and drop</p>
+        <p class="drop-secondary">PDF, DOCX, or TXT (max. 200MB)</p>
+      </div>
+
+      <div class="file-pill" *ngIf="hasFile; else noFile">
+        <div class="file-meta">
+          <div class="file-avatar">
+            <i class="bi bi-file-earmark-richtext"></i>
+          </div>
+          <div>
+            <p class="file-name">{{ selectedFileName }}</p>
+            <p class="muted">{{ selectedFileSize }}</p>
+          </div>
+        </div>
+        <button class="icon-button" type="button" aria-label="Remove file" (click)="clearFile()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <ng-template #noFile>
+        <div class="file-pill muted-pill">
+          <div class="file-meta">
+            <div class="file-avatar">
+              <i class="bi bi-file-earmark-richtext"></i>
+            </div>
+            <div>
+              <p class="file-name">No file selected</p>
+              <p class="muted">Choose a PDF, DOCX, or TXT file to preview here</p>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+
+      <div class="actions">
+        <button class="primary-button" type="button" (click)="onSummarize()" [disabled]="loading">
+          <i *ngIf="!loading" class="bi bi-magic"></i>
+          <span *ngIf="loading" class="spinner"></span>
+          {{ loading ? 'Summarizing...' : 'Summarize' }}
+        </button>
+      </div>
+    </section>
+
+    <section *ngIf="currentMode === 'paste'" class="panel action-card">
+      <div class="card-header">
+        <div class="card-title">
+          <i class="bi bi-clipboard"></i>
+          Paste Text Content
+        </div>
+        <button class="icon-button subtle" type="button" (click)="textInput=''" aria-label="Clear text">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <textarea
+        rows="7"
+        placeholder="Paste your text here to summarize..."
+        [(ngModel)]="textInput"
+        aria-label="Text to summarize"
+      ></textarea>
+      <div class="char-count">{{ textCount }}/5000 characters</div>
+
+      <div class="input-row">
+        <label class="checkbox">
+          <input type="checkbox" [(ngModel)]="personalize" />
+          <span>Personalize</span>
+        </label>
+        <!-- <input
+          type="text"
+          class="uid-input"
+          placeholder="UID (optional)"
+          [(ngModel)]="uid"
+        /> -->
+      </div>
+
+      <div class="actions">
+        <button class="primary-button" type="button" (click)="onSummarize()" [disabled]="loading">
+          <i *ngIf="!loading" class="bi bi-magic"></i>
+          <span *ngIf="loading" class="spinner"></span>
+          {{ loading ? 'Summarizing...' : 'Summarize' }}
+        </button>
+      </div>
+    </section>
+
+    <div class="summary-grid">
+      <div class="feedback" *ngIf="errorMessage">{{ errorMessage }}</div>
+      <div class="feedback success" *ngIf="successMessage">{{ successMessage }}</div>
+<!-- 
+      <div class="recent-header">
+        <span>Recent Summaries</span>
+        <a class="history-link">View all history</a>
+      </div> -->
+
+      <!-- <article class="summary-row generic">
+        <div class="row-left">
+          <span class="pill blue"><i class="bi bi-stars"></i> Generic Summary</span>
+          <span class="row-text">This candidate demonstrates strong technical proficiency...</span>
+        </div>
+        <i class="bi bi-chevron-down"></i>
+      </article>
+
+      <article class="summary-row persona">
+        <div class="row-left">
+          <span class="pill pink"><i class="bi bi-heart"></i> Personal Summary</span>
+          <span class="row-text">Based on the interview, I was particularly impressed...</span>
+        </div>
+        <i class="bi bi-chevron-down"></i>
+      </article>
+
+      <article class="summary-row generic">
+        <div class="row-left">
+          <span class="pill blue"><i class="bi bi-stars"></i> Generic Summary</span>
+          <span class="row-text">The technical assessment revealed a deep understanding...</span>
+        </div>
+        <i class="bi bi-chevron-down"></i>
+      </article> -->
+    </div>
+
+    <div class="details-grid">
+      <article class="panel detail-card">
+        <button class="dropdown-head" type="button" (click)="toggleSummary('generic')">
+          <div class="head-left">
+            <span class="pill blue"><i class="bi bi-stars"></i> Generic Summary</span>
+            <!-- <span class="token-tag">Tokens: {{ tokenEstimate }}</span> -->
+          </div>
+          <i class="bi bi-chevron-down" [class.open]="genericOpen"></i>
+        </button>
+        <pre class="detail-text" *ngIf="genericOpen">{{ genericSummary }}</pre>
+      </article>
+
+      <article class="panel detail-card">
+        <button class="dropdown-head" type="button" (click)="toggleSummary('persona')">
+          <div class="head-left">
+            <span class="pill pink"><i class="bi bi-heart"></i> Personalized Summary</span>
+          </div>
+          <i class="bi bi-chevron-down" [class.open]="personaOpen"></i>
+        </button>
+        <pre class="detail-text" *ngIf="personaOpen">{{ personaSummary }}</pre>
+      </article>
+    </div>
+  </div>
+</section>

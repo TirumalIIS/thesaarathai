@@ -1,0 +1,208 @@
+<!-- <ng-container *ngIf="isLoading; else content">
+    <div class="goal-loading" role="status" aria-live="polite">
+        <div class="spinner"></div>
+        <p>Fetching your personal goal...</p>
+    </div>
+</ng-container>
+
+<ng-template #content>
+    <div *ngIf="!errorMessage; else errorState" class="container-main">
+        <div class="greeting-text">Personalized guidance</div>
+        <h1 class="greeting-title">
+            {{ data?.greeting_quote?.greeting?.split(',')[0] || 'Good evening' }},
+            <span class="greeting-name">
+                {{ (data?.greeting_quote?.greeting?.split(',')[1]?.replace('!', '')?.trim()) || 'User' }}
+            </span>!
+        </h1>
+        
+        <div class="quote-box-blue">
+            <span class="icon">TIP</span>
+            {{ data?.focus_rule || 'Stay focused on one task at a time for maximum impact.' }}
+        </div>
+        
+        <div class="quote-box-orange">
+            {{ data?.greeting_quote?.quote || "A successful web developer doesn't just build websites - they build digital experiences." }}
+        </div>
+
+        <h2 class="section-title">Today's Plan</h2>
+        
+        <div *ngIf="data?.todays_plan?.length; else noPlan" class="blocks-container">
+            <div
+                class="block-card fade-step"
+                *ngFor="let block of data.todays_plan; let i = index"
+                [style.--delay]="(i * 0.12) + 's'"
+            >
+                <div class="block-header">
+                    <i class="bi bi-bullseye"></i>
+
+                    <div class="block-title">Target {{ block?.Block || '-' }}</div>
+                    <div class="block-time">{{ block?.Time || 'Time TBD' }}</div>
+                </div>
+                <div class="block-content">
+                    <div class="block-text">
+                        <span class="block-label">Task:</span>
+                        {{ block?.Task || 'No task specified' }}
+                    </div>
+                    <div class="block-text">
+                        <span class="block-label">Outcome:</span>
+                        {{ block?.Outcome || 'No outcome specified' }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <ng-template #noPlan>
+            <div class="quote-box-orange">
+                No plan available for today.
+            </div>
+        </ng-template>
+
+        <h2 class="section-title">Recommendations</h2>
+        
+        <div *ngIf="data?.recommendations?.length; else noRecs" class="recommendations-container">
+            <div
+                class="rec-card fade-step"
+                *ngFor="let rec of data.recommendations; let i = index"
+                [style.--delay]="(i * 0.1) + 's'"
+            >
+                <div class="rec-icon" [ngClass]="{ 'blue': i % 3 === 0, 'green': i % 3 === 1, 'pink': i % 3 === 2 }">
+                    {{ rec?.Name?.charAt(0) || '*' }}
+                </div>
+                <div class="rec-type">{{ rec?.Type || 'Tip' }}</div>
+                <div class="rec-title">{{ rec?.Name || 'Recommendation' }}</div>
+                <div class="rec-description">{{ rec?.Benefit || 'No benefit provided' }}</div>
+                <div class="rec-action">Action Today: {{ rec?.ActionToday || 'No action provided' }}</div>
+            </div>
+        </div>
+        <ng-template #noRecs>
+            <div class="quote-box-blue">
+                No recommendations available.
+            </div>
+        </ng-template>
+
+        <div class="encouragement-box" *ngIf="data">
+            <div class="encouragement-title">Final encouragement</div>
+            <div class="encouragement-text">
+                {{ data?.final_encouragement || 'Keep building your skills and connections - your next big opportunity is just around the corner!' }}
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #errorState>
+    <div class="goal-error">
+        <p>{{ errorMessage }}</p>
+    </div>
+</ng-template> -->
+
+<ng-container *ngIf="isLoading; else content">
+  <div class="goal-loading" role="status" aria-live="polite">
+      <div class="spinner"></div>
+      <p>Fetching your personal goal...</p>
+  </div>
+</ng-container>
+
+<ng-template #content>
+  <div *ngIf="!errorMessage; else errorState" class="container-main">
+
+      <!-- Greeting Section -->
+      <div class="greeting-text">Personalized guidance</div>
+
+      <h1 class="greeting-title">
+          {{ data?.recommendations?.greeting_and_quote?.greeting || 'Good evening' }},
+          <span class="greeting-name">{{ data?.user || 'User' }},
+</span>!
+      </h1>
+
+      <!-- Focus Rule -->
+      <div class="quote-box-blue">
+          <span class="icon">TIP</span>
+          {{ data?.recommendations?.todays_plan?.focus_rule || 'Stay focused on one task at a time for maximum impact.' }}
+      </div>
+
+      <!-- Quote -->
+      <div class="quote-box-orange">
+          {{ data?.recommendations?.greeting_and_quote?.quote || 
+             'A successful web developer doesn’t just build websites – they build digital experiences.' }}
+      </div>
+
+      <!-- Today's Plan -->
+      <h2 class="section-title">Today's Plan</h2>
+
+      <div *ngIf="data?.recommendations?.todays_plan?.blocks?.length; else noPlan" 
+           class="blocks-container">
+
+          <div class="block-card fade-step"
+               *ngFor="let block of data.recommendations.todays_plan.blocks; let i = index"
+               [style.--delay]="(i * 0.12) + 's'">
+
+              <div class="block-header">
+                  <i class="bi bi-bullseye"></i>
+                  <div class="block-title">Target {{ block.block }}</div>
+                  <!-- <div class="block-time">Time TBD</div> -->
+              </div>
+
+              <div class="block-content">
+                  <div class="block-text">
+                      <span class="block-label">Task:</span>
+                      {{ block.task }}
+                  </div>
+                  <div class="block-text">
+                      <span class="block-label">Outcome:</span>
+                      {{ block.outcome }}
+                  </div>
+              </div>
+          </div>
+      </div>
+
+      <ng-template #noPlan>
+          <div class="quote-box-orange">
+              No plan available for today.
+          </div>
+      </ng-template>
+
+      <!-- Recommendations -->
+      <h2 class="section-title">Recommendations</h2>
+
+      <div *ngIf="data?.recommendations?.recommendations?.length; else noRecs"
+           class="recommendations-container">
+
+          <div class="rec-card fade-step"
+               *ngFor="let rec of data.recommendations.recommendations; let i = index"
+               [style.--delay]="(i * 0.1) + 's'">
+
+              <div class="rec-icon" 
+                   [ngClass]="{ 'blue': i % 3 === 0, 'green': i % 3 === 1, 'pink': i % 3 === 2 }">
+                  {{ rec.name.charAt(0) }}
+              </div>
+
+              <div class="rec-type">{{ rec.type }}</div>
+              <div class="rec-title">{{ rec.name }}</div>
+              <div class="rec-description">{{ rec.benefit }}</div>
+              <div class="rec-action">Action Today: {{ rec.action_today }}</div>
+
+          </div>
+      </div>
+
+      <ng-template #noRecs>
+          <div class="quote-box-blue">
+              No recommendations available.
+          </div>
+      </ng-template>
+
+      <!-- Final Encouragement -->
+      <div class="encouragement-box" *ngIf="data">
+          <div class="encouragement-title">Final encouragement</div>
+          <div class="encouragement-text">
+              {{ data?.recommendations?.final_encouragement ||
+                 'Keep building your skills — your next big opportunity is just around the corner!' }}
+          </div>
+      </div>
+
+  </div>
+</ng-template>
+
+<ng-template #errorState>
+  <div class="goal-error">
+      <p>{{ errorMessage }}</p>
+  </div>
+</ng-template>

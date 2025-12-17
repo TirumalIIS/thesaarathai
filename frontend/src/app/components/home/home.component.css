@@ -1,0 +1,136 @@
+/* Hero Section CSS */
+.hero {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  /* background: #f7f9fc; */
+  overflow: hidden;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  /* filter: brightness(0.9); */
+  animation: heroFloat 16s ease-in-out infinite alternate;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.88;
+  z-index: 1;
+  /* background: radial-gradient(100% 120% at 20% 20%, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0)), */
+              /* linear-gradient(120deg, rgba(255, 255, 255, 0.5), rgba(245, 176, 139, 0.2)); */
+  animation: sweep 18s ease-in-out infinite alternate;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 700px;
+  margin: auto;
+  animation: fadeUp 0.9s ease-out forwards;
+  opacity: 0;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #67a6ff 0%, #ae7dde 50%, #f5b08b 100%);
+  /* background:black; */
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+          background-clip: text;
+          color: transparent;
+}
+
+.gradient-text1 {
+  /* background: linear-gradient(90deg, #67a6ff 0%, #ae7dde 50%, #f5b08b 100%); */
+  background:black;
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+          background-clip: text;
+          color: transparent;
+}
+.hero p {
+  font-size: 1.2rem;
+  /* color: #5e6470; */
+  margin-bottom: 2rem;
+}
+
+.hero-actions button {
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  border-radius: 2em;
+  border: none;
+  margin: 0 0.5rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.primary {
+  background: #2dd4bf;
+  color: #fff;
+}
+.primary:hover {
+  background: #1dbeb2;
+}
+
+.secondary {
+  background: #fff;
+  color: #32325d;
+  border: 2px solid #e0e7ef;
+}
+.secondary:hover {
+  border-color: #2dd4bf;
+}
+
+.hero-tags {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+  font-size: 1rem;
+  color: #757575;
+}
+
+.dot {
+  height: 0.7em;
+  width: 0.7em;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 0.5em;
+}
+.dot-blue { background: #67a6ff; }
+.dot-purple { background: #ae7dde; }
+.dot-orange { background: #f5b08b; }
+
+@keyframes heroFloat {
+  from { transform: scale(1) translateY(0); }
+  to { transform: scale(1.05) translateY(-16px); }
+}
+
+@keyframes sweep {
+  from { transform: translateX(-3%); opacity: 0.92; }
+  to { transform: translateX(3%); opacity: 0.82; }
+}
+
+@keyframes fadeUp {
+  from { transform: translateY(26px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

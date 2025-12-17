@@ -1,0 +1,179 @@
+.news-hero {
+  position: relative;
+  min-height: 70vh;
+  padding: 2.5rem 0;
+  /* background: url("/assets/backgroundimage.png") center/cover no-repeat; */
+  overflow: hidden;
+  animation: newsFloat 14s ease-in-out infinite alternate;
+}
+
+.news-hero-bg {
+  position: absolute;
+  inset: 0;
+  /* background: linear-gradient(120deg, rgba(255, 255, 255, 0.9) 10%, rgba(255, 255, 255, 0.82) 55%, rgba(255, 255, 255, 0.78) 90%); */
+  opacity: 0.9;
+  z-index: 1;
+  animation: newsSweep 18s ease-in-out infinite alternate;
+}
+
+.news-hero-content {
+  position: relative;
+  z-index: 2;
+  animation: newsFadeUp 0.9s ease-out forwards;
+  opacity: 0;
+}
+
+.icon-pill {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  background: #f97316;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.category-group .category-pill {
+  border-radius: 999px;
+  /* border: 1px solid #f97316;  */
+  font-size: 0.9rem;
+  padding: 0.45rem 1.25rem;
+  gap: 2px;
+  /* color: #f97316; */
+  color:black;
+  background: #fff8f1;
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+.category-group .category-pill.active,
+.category-group .category-pill:hover {
+  background: #f97316;
+  color: #ffffff;
+}
+
+
+.category-group .category-pill:hover {
+  /* background: #f97316;  */
+   border-color:   2px solid #f97316;
+  color: #ffffff;
+}
+
+.news-card {
+  border: 1px solid #f1f5f9;
+  border-radius: 18px;
+  background: #ffffff;
+  opacity: 0;
+  transform: translateY(24px);
+  animation: newsStepUp 0.55s ease-out forwards;
+}
+
+.news-card .card-body {
+  padding: 1.25rem 1.4rem;
+}
+
+.news-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 1.2rem;
+}
+
+.badge-soft {
+  background: #f3f4f6;
+  color: #4b5563;
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+  font-weight: 600;
+}
+
+.news-card .text-title {
+  color: black;
+  /* font-weight: 700; */
+  /* line-height: 1.35; */
+}
+
+/* when hovering the title */
+.news-card .text-title:hover {
+  /* color: #c05b00; */
+   border-color: #ff8a00;
+  color: #ff8a00;
+  /* background: #fff0dd;  */
+}
+
+
+/* if you meant the whole card hover changes the title */
+.news-card:hover .text-title {
+  color: #c05b00;
+}
+
+.divider {
+  margin: 0.75rem 0 1rem;
+  opacity: 0.2;
+}
+
+.source-link {
+  color: #d97706;
+  font-weight: 600;
+}
+
+.source-link:hover {
+  color: #b45309;
+}
+
+.bg-tech {
+  background: #3b82f6;
+}
+
+.bg-business {
+  background: #10b981;
+}
+
+.bg-science {
+  background: #8b5cf6;
+}
+
+/* staggered steps for cards */
+.row > [class*="col-"]:nth-child(1) .news-card { animation-delay: 0.05s; }
+.row > [class*="col-"]:nth-child(2) .news-card { animation-delay: 0.15s; }
+.row > [class*="col-"]:nth-child(3) .news-card { animation-delay: 0.25s; }
+.row > [class*="col-"]:nth-child(4) .news-card { animation-delay: 0.35s; }
+.row > [class*="col-"]:nth-child(5) .news-card { animation-delay: 0.45s; }
+.row > [class*="col-"]:nth-child(6) .news-card { animation-delay: 0.55s; }
+
+/* subtle stagger for category pills */
+.category-group .category-pill {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: newsFadeUp 0.45s ease-out forwards;
+}
+.category-group .category-pill:nth-child(1) { animation-delay: 0.05s; }
+.category-group .category-pill:nth-child(2) { animation-delay: 0.1s; }
+.category-group .category-pill:nth-child(3) { animation-delay: 0.15s; }
+.category-group .category-pill:nth-child(4) { animation-delay: 0.2s; }
+.category-group .category-pill:nth-child(5) { animation-delay: 0.25s; }
+
+@keyframes newsFloat {
+  from { background-position: center 0; }
+  to { background-position: center -20px; }
+}
+
+@keyframes newsSweep {
+  from { transform: translateX(-3%); opacity: 0.92; }
+  to { transform: translateX(3%); opacity: 0.82; }
+}
+
+@keyframes newsFadeUp {
+  from { transform: translateY(26px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes newsStepUp {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
