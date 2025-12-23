@@ -13,8 +13,8 @@ interface ChatApiResponse {
 })
 export class RegisterService {
 
- private apiUrl = 'http://localhost:8000/api/register/';
- private profileEditUrl = 'http://localhost:8000/api/profile/edit/';
+ private apiUrl = 'https://thesaarathiaiapi.integeritsolutions.com/api/register/';
+ private profileEditUrl = 'https://thesaarathiaiapi.integeritsolutions.com/api/profile/edit/';
 
   constructor(private http: HttpClient) {}
 
@@ -23,7 +23,7 @@ export class RegisterService {
   }
 
 
-  private apiUrls = 'http://localhost:8000/api/login/';
+  private apiUrls = 'https://thesaarathiaiapi.integeritsolutions.com/api/login/';
 
 
   loginUser(credentials: any): Observable<any> {
@@ -32,13 +32,13 @@ export class RegisterService {
 
   // Goal
 
-private baseUrl = 'http://localhost:8000/api/chat/';
+private baseUrl = 'https://thesaarathiaiapi.integeritsolutions.com/api/chat/';
 fetchGoalData(uid: string): Observable<any> {
   const params = { uid };
   return this.http.get<any>(this.baseUrl, { params });
 }
 
- private apiUrlsss = 'http://localhost:8000/api/profile/';
+ private apiUrlsss = 'https://thesaarathiaiapi.integeritsolutions.com/api/profile/';
   submitUserDetails(data: any): Observable<any> {
     return this.http.post(this.apiUrlsss, data);
   }
@@ -55,12 +55,12 @@ fetchGoalData(uid: string): Observable<any> {
   }
 
   // news Feed 
-private newsurl = 'http://localhost:8000/api/news/';
+private newsurl = 'https://thesaarathiaiapi.integeritsolutions.com/api/news/';
 NewsFeedData(uid: string): Observable<any> {
   const params = { uid };
   return this.http.get<any>(this.newsurl, { params });
 }
-  private readonly endpoint = 'http://127.0.0.1:8000/api/summarize/';
+  private readonly endpoint = 'https://thesaarathiaiapi.integeritsolutions.com/api/summarize/';
 
 
   summarize(formData: FormData): Observable<any> {
@@ -79,13 +79,13 @@ NewsFeedData(uid: string): Observable<any> {
 
 
 
-private chaturl = 'http://localhost:8000/api/chatpost/';
+private chaturl = 'https://thesaarathiaiapi.integeritsolutions.com/api/chatpost/';
 
 chatWithSaarathi(user_id: string, question: string): Observable<ChatApiResponse> {
   const body = { user_id, question };
   return this.http.post<ChatApiResponse>(this.chaturl, body);
 }
-private chathistory = 'http://localhost:8000/api/chat/history/';
+private chathistory = 'https://thesaarathiaiapi.integeritsolutions.com/api/chat/history/';
 
 
 getChatHistory(user_id: string): Observable<any[]> {
