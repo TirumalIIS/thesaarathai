@@ -5,6 +5,15 @@ import { HttpClient, HttpClientModule, HttpErrorResponse } from '@angular/common
 import { RegisterComponent } from '../register/register.component';
 import { RegisterService } from '../../services/register.service';
 
+type SummaryBlock =
+  | { kind: 'paragraph'; text: string }
+  | { kind: 'list'; items: string[] };
+
+type ParsedSummary = {
+  blocks: SummaryBlock[];
+  bulletsFound: boolean;
+};
+
 @Component({
   selector: 'app-summarized',
   standalone: true,
@@ -25,6 +34,8 @@ export class SummarizedComponent {
 
   genericSummary = '';
   personaSummary = '';
+  genericParsed: ParsedSummary = { blocks: [], bulletsFound: false };
+  personaParsed: ParsedSummary = { blocks: [], bulletsFound: false };
   tokenEstimate = '';
   genericOpen = true;
   personaOpen = false;
@@ -64,6 +75,8 @@ export class SummarizedComponent {
         this.successMessage = 'Summary created successfully.';
         this.genericSummary = res?.summary || res?.summary || '';
         this.personaSummary = res?.personalized_summary || res?.personalized_summary || '';
+        this.genericParsed = this.parseSummary(this.genericSummary);
+        this.personaParsed = this.parseSummary(this.personaSummary);
         this.tokenEstimate = res?.token_estimate || '';
       },
       error: (err) => {
@@ -116,5 +129,57 @@ export class SummarizedComponent {
     const i = Math.floor(Math.log(bytes) / Math.log(1024));
     const value = bytes / Math.pow(1024, i);
     return `${value.toFixed(value >= 10 ? 0 : 1)}${sizes[i]}`;
+  }
+
+  private parseSummary(summary: string): ParsedSummary {
+    const normalized = (summary ?? '')
+      .replace(/\r\n/g, '\n')
+      .replace(/\r/g, '\n')
+      .trim();
+
+    if (!normalized) return { blocks: [], bulletsFound: false };
+
+    const blocks: SummaryBlock[] = [];
+    let bulletsFound = false;
+
+    let paragraphLines: string[] = [];
+    let listItems: string[] = [];
+
+    const flushParagraph = (): void => {
+      const text = paragraphLines.join(' ').trim();
+      if (text) blocks.push({ kind: 'paragraph', text });
+      paragraphLines = [];
+    };
+
+    const flushList = (): void => {
+      if (listItems.length) blocks.push({ kind: 'list', items: listItems });
+      listItems = [];
+    };
+
+    for (const rawLine of normalized.split('\n')) {
+      const line = rawLine.trim();
+
+      if (!line) {
+        flushParagraph();
+        flushList();
+        continue;
+      }
+
+      const bulletMatch = line.match(/^[-*•]\s+(.+)$/);
+      if (bulletMatch) {
+        bulletsFound = true;
+        flushParagraph();
+        listItems.push(bulletMatch[1].trim());
+        continue;
+      }
+
+      flushList();
+      paragraphLines.push(line);
+    }
+
+    flushParagraph();
+    flushList();
+
+    return { blocks, bulletsFound };
   }
 }

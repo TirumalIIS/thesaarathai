@@ -14,6 +14,9 @@ def recommendations_prompt(user_info: Dict[str, Any], greetings: str, current_ti
     details: List[str] = []
     for label, key in ordered_fields:
         value = user_info.get(key)
+
+
+        
         if value:
             details.append(f"{label}: {value}")
 
@@ -61,7 +64,8 @@ def recommendations_prompt(user_info: Dict[str, Any], greetings: str, current_ti
                     "name": "<resource or app name>",
                     "type": "<type>",
                     "benefit": "<benefit>",
-                    "action_today": "<what the user should do>"
+                    "action_today": "<what the user should do>",
+                    "link": "<valid https URL>"
                 }}
             ],
             
@@ -116,6 +120,7 @@ def pesonalization_prompt(draft_text: str, user_info: Optional[Dict[str, Any]] =
         - Keep the exact schema below. Do not rename keys or change nesting.
         - Ensure every string value is concise and free of escape artifacts.
         - Recommendations array must contain 4 to 5 items.
+        - Preserve or add a valid https link for each recommendation.
 
         REQUIRED JSON SHAPE:
         {{
@@ -139,7 +144,8 @@ def pesonalization_prompt(draft_text: str, user_info: Optional[Dict[str, Any]] =
                     "name": "<resource or app name>",
                     "type": "<type>",
                     "benefit": "<benefit>",
-                    "action_today": "<action>"
+                    "action_today": "<action>",
+                    "link": "<valid https URL>"
                 }}
             ],
             "final_encouragement": "<short uplifting sentence>"
@@ -245,10 +251,11 @@ def personal_summary_prompt(profile_block, base_summary):
             {base_summary}
 
             Instructions:
-            1. Open with a sentence that addresses the user by name if provided.
-            2. Provide few bullets that highlight why this content matters for the user's roles, interests, or goals.
-            3. Close with one actionable suggestion tailored to them.
-            4. Remain faithful to the document summary—do not invent facts.
+            - Return 5-8 concise bullet points only (no headings, no paragraphs).
+            - The first bullet should address the user by name if provided.
+            - Include why this matters for their roles/interests/goals.
+            - The last bullet should be one actionable suggestion tailored to them.
+            - Remain faithful to the document summary; do not invent facts.
             """
     return persona_prompt
 
@@ -306,3 +313,4 @@ def supermemory_prompt(user_info, user_text):
                 "{user_text}"
                 """
     return prompt
+

@@ -1,6 +1,7 @@
 import json
 import os
-from typing import Optional
+import re
+from typing import List, Optional
 
 import docx
 from PyPDF2 import PdfReader
@@ -15,6 +16,42 @@ from rest_framework.generics import GenericAPIView
 
 from ..Views.prompts import generic_summary_prompt, personal_summary_prompt
 from ..firebase_helpers import db
+
+
+def _extract_point_list(text: str) -> List[str]:
+    normalized = (text or "").strip()
+    if not normalized:
+        return []
+
+    lines = [ln.strip() for ln in normalized.splitlines() if ln.strip()]
+
+    heading_line = re.compile(r"^\*{0,2}.+?\*{0,2}\s*:?\s*$")
+    bullet_prefix = re.compile(r"^(\*|-|•|\u2022)\s+")
+    number_prefix = re.compile(r"^\(?\d{1,2}[\).\]]\s+")
+
+    points: List[str] = []
+    for line in lines:
+        if heading_line.match(line) and len(line) <= 60:
+            continue
+        line = bullet_prefix.sub("", line)
+        line = number_prefix.sub("", line)
+        line = line.strip(" -•\t").strip()
+        if not line:
+            continue
+        points.append(line)
+
+    if len(points) >= 2:
+        return points
+
+    sentence_chunks = re.split(r"(?<=[.!?])\s+", normalized.replace("\n", " "))
+    sentence_points = [s.strip() for s in sentence_chunks if s and s.strip()]
+    return sentence_points[:8]
+
+
+def _points_to_bullets(points: List[str]) -> str:
+    cleaned = [p.strip() for p in (points or []) if p and p.strip()]
+    return "\n".join(f"- {p}" for p in cleaned)
+
 
 class Summarized:
     def extract_text_from_pdf(self, uploaded_file):
@@ -57,9 +94,9 @@ class Summarized:
         if approx_tokens <= 5000:
             direct_prompt = f"""
                             You are SAARATHI, an efficient summarizer.
-                            Summarize the following content in two short paragraphs under 180 words.
-                            Highlight the central premise, key supporting details, and any actionable insight.
-                            Avoid bullet points.
+                            Summarize the following content into 5-8 concise bullet points.
+                            Each bullet should be <= 20 words and capture a distinct key idea or actionable takeaway.
+                            Return only the bullet points (no headings, no extra text).
 
                             Content:
                             {long_text}
@@ -120,10 +157,7 @@ class Summarized:
                 return response.content.strip()
             return str(response.content)
         except Exception as e:
-            return {
-                "base_summary": base_summary,
-                "personal summary": f"Persona summary fell back to generic due to: {e}",
-            }
+            return f"{base_summary}\n\nPersonalization unavailable: {e}"
 
 
 class SummarizeRequestSerializer(serializers.Serializer):
@@ -132,9 +166,9 @@ class SummarizeRequestSerializer(serializers.Serializer):
     file = serializers.FileField(required=False, allow_null=True)
     text = serializers.CharField(required=False, allow_blank=True)
     personalize = serializers.BooleanField(required=False, default=False)
-    # user_info = serializers.JSONField(required=False)
+    user_info = serializers.JSONField(required=False)
     uid = serializers.CharField(required=False, allow_blank=True)
-    # email = serializers.EmailField(required=False, allow_blank=True)
+    email = serializers.EmailField(required=False, allow_blank=True)
 
     def validate(self, attrs):
         file_obj = attrs.get("file")
@@ -233,11 +267,16 @@ class SummarizeAPIView(GenericAPIView):
 
         response_data = {
             "summary": summary,
+            "summary_points": _extract_point_list(summary),
             "token_estimate": summarizer._estimate_tokens(text_input),
         }
+        response_data["summary"] = _points_to_bullets(response_data["summary_points"]) or summary
 
         if personalize:
             personalized = summarizer.personalize_summary(summary, user_info)
-            response_data["personalized_summary"] = personalized
+            response_data["personalized_summary_points"] = _extract_point_list(personalized)
+            response_data["personalized_summary"] = (
+                _points_to_bullets(response_data["personalized_summary_points"]) or personalized
+            )
 
         return Response(response_data, status=status.HTTP_200_OK)

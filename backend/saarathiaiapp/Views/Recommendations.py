@@ -22,6 +22,7 @@ def _resolve_user_profile(payload):
         }
     email = (payload.get("email") or "").lower().strip()
     user_id = (payload.get("user_id") or payload.get("uid") or "").strip()
+    resolved_uid = None
 
     if not user_info and not email and not user_id:
         return None, Response(
@@ -47,11 +48,16 @@ def _resolve_user_profile(payload):
             return None, Response({"error": "No profile found for that user."}, status=status.HTTP_404_NOT_FOUND)
       
         stored = doc.to_dict() or {}
+        resolved_uid = stored.get("uid") or doc.id or user_id
         user_info = stored.get("user_info") or stored
         user_info.pop("password", None)
+    else:
+        resolved_uid = (user_info or {}).get("uid") or user_id
 
     allowed_fields = set(userdetailsserializers().get_fields().keys())
     filtered_profile = {k: v for k, v in (user_info or {}).items() if k in allowed_fields}
+    if resolved_uid and "uid" in allowed_fields and not filtered_profile.get("uid"):
+        filtered_profile["uid"] = resolved_uid
     if user_info and not filtered_profile:
         return None, Response({"error": "No recognized profile fields supplied."}, status=status.HTTP_400_BAD_REQUEST)
 
@@ -61,7 +67,9 @@ def _resolve_user_profile(payload):
 
     return serializer.validated_data, None
 
-# personal chat API
+
+# personal chat API 
+
 # class ChatBotAPIView(APIView):
 #     def get(self, request):
 #         # Support both JSON body (mobile apps) and query params (browser)
@@ -93,7 +101,8 @@ def _resolve_user_profile(payload):
 #                 )
 #         except Exception as e:
 #             return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
-# store
+# store 
+
 # class ChatBotAPIView(APIView):
 #     def get(self, request):
 #         # Support both JSON body (mobile apps) and query params (browser)
@@ -134,6 +143,7 @@ def _resolve_user_profile(payload):
 #         except Exception as e:
 #             return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
+
 from django.core.cache import cache
 from pathlib import Path
 from rest_framework.views import APIView
@@ -149,13 +159,10 @@ class ChatBotAPIView(APIView):
             if error_response:
                 return error_response
 
-            # 🔑 Cache key (user-specific)
-            cache_key = f"recommendations_{cleaned_profile.get('id', 'anon')}"
-              # ✅ CLEAR CACHE ONLY IF USER ASKS
+            cache_key = f"recommendations_{cleaned_profile.get('uid', 'anon')}"
             refresh = request.query_params.get("refresh") == "true"
             if refresh:
                 cache.delete(cache_key)
-            # 🚀 FAST PATH (CACHE HIT)
             cached_data = cache.get(cache_key)
             if cached_data:
                 return Response(
@@ -192,82 +199,83 @@ class ChatBotAPIView(APIView):
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
             )
 
-# class NewsRecommendationAPIView(APIView):
-#     def get(self, request):
-#         payload = request.data or request.query_params
-
-#         try:
-#             cleaned_profile, error_response = _resolve_user_profile(payload)
-#             if error_response:
-#                 return error_response
-
-#             config = AppConfig()
-#             working_dir = Path(__file__).resolve().parent
-#             bot = ChatBot(working_dir, config, cleaned_profile)
-#             news_recommendations = bot.get_recommendations(news=True, user_info=cleaned_profile)
-#             return Response({"news_recommendations": news_recommendations}, status=status.HTTP_200_OK)
-#         except Exception as e:
-#             return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
-
-
-
-from pathlib import Path
-from django.core.cache import cache
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework import status
-
 class NewsRecommendationAPIView(APIView):
     def get(self, request):
-        payload = request.query_params or request.data
+        payload = request.data or request.query_params
 
         try:
             cleaned_profile, error_response = _resolve_user_profile(payload)
             if error_response:
                 return error_response
 
-            cache_key = f"news_recommendations_{cleaned_profile.get('id', 'anon')}"
-
-            # ✅ CLEAR CACHE ONLY IF USER ASKS
-            refresh = request.query_params.get("refresh") == "true"
-            if refresh:
-                cache.delete(cache_key)
-
-            # 🚀 FAST PATH
-            cached_news = cache.get(cache_key)
-            if cached_news:
-                return Response(
-                    {
-                        "news_recommendations": cached_news,
-                        "source": "cache",
-                    },
-                    status=status.HTTP_200_OK,
-                )
-
-            # 🐢 SLOW PATH
             config = AppConfig()
             working_dir = Path(__file__).resolve().parent
             bot = ChatBot(working_dir, config, cleaned_profile)
-
-            news_recommendations = bot.get_recommendations(
-                news=True,
-                user_info=cleaned_profile
-            )
-
-            cache.set(cache_key, news_recommendations, timeout=1800)
-
-            return Response(
-                {
-                    "news_recommendations": news_recommendations,
-                    "source": "generated",
-                },
-                status=status.HTTP_200_OK,
-            )
-
+            news_recommendations = bot.get_recommendations(news=True, user_info=cleaned_profile)
+            return Response({"news_recommendations": news_recommendations}, status=status.HTTP_200_OK)
         except Exception as e:
-            return Response(
-                {"error": str(e)},
-                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            )
+            return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+
+# from pathlib import Path
+# from django.core.cache import cache
+# from rest_framework.views import APIView
+# from rest_framework.response import Response
+# from rest_framework import status
+
+# class NewsRecommendationAPIView(APIView):
+#     def get(self, request):
+#         payload = request.query_params or request.data
+
+#         try:
+#             cleaned_profile, error_response = _resolve_user_profile(payload)
+#             if error_response:
+#                 return error_response
+
+#             cache_key = f"news_recommendations_{cleaned_profile.get('id', 'anon')}"
+
+#             # ✅ CLEAR CACHE ONLY IF USER ASKS
+#             refresh = request.query_params.get("refresh") == "true"
+#             if refresh:
+#                 cache.delete(cache_key)
+
+#             # 🚀 FAST PATH
+#             cached_news = cache.get(cache_key) 
+#             print("cache news",cached_news)
+#             if cached_news:
+#                 return Response(
+#                     {
+#                         "news_recommendations": cached_news,
+#                         "source": "cache",
+#                     },
+#                     status=status.HTTP_200_OK,
+#                 )
+
+#             # 🐢 SLOW PATH
+#             config = AppConfig()
+#             working_dir = Path(__file__).resolve().parent
+#             bot = ChatBot(working_dir, config, cleaned_profile)
+
+#             news_recommendations = bot.get_recommendations(
+#                 news=True,
+#                 user_info=cleaned_profile
+#             )
+
+#             cache.set(cache_key, news_recommendations, timeout=1800)
+
+#             return Response(
+#                 {
+#                     "news_recommendations": news_recommendations,
+#                     "source": "generated",
+#                 },
+#                 status=status.HTTP_200_OK,
+#             )
+
+#         except Exception as e:
+#             return Response(
+#                 {"error": str(e)},
+#                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+#             )
 
 # http://localhost:8000/api/chat/?email=nandini5@gmail.com
