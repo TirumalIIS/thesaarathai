@@ -45,7 +45,7 @@
       <div class="dropbox" (click)="filePicker.click()">
         <i class="bi bi-cloud-upload"></i>
         <p class="drop-primary">Click to upload or drag and drop</p>
-        <p class="drop-secondary">PDF, DOCX, or TXT (max. 200MB)</p>
+        <p class="drop-secondary">PDF or  DOCX</p>
       </div>
 
       <div class="file-pill" *ngIf="hasFile; else noFile">
@@ -169,7 +169,19 @@
           </div>
           <i class="bi bi-chevron-down" [class.open]="genericOpen"></i>
         </button>
-        <pre class="detail-text" *ngIf="genericOpen">{{ genericSummary }}</pre>
+        <div class="detail-text" *ngIf="genericOpen">
+          <ng-container *ngIf="genericParsed.bulletsFound; else genericPlainText">
+            <ng-container *ngFor="let block of genericParsed.blocks">
+              <p *ngIf="block.kind === 'paragraph'" class="summary-paragraph">{{ block.text }}</p>
+              <ul *ngIf="block.kind === 'list'" class="summary-list">
+                <li *ngFor="let item of block.items">{{ item }}</li>
+              </ul>
+            </ng-container>
+          </ng-container>
+          <ng-template #genericPlainText>
+            <div class="summary-raw">{{ genericSummary }}</div>
+          </ng-template>
+        </div>
       </article>
 
       <article class="panel detail-card">
@@ -179,7 +191,19 @@
           </div>
           <i class="bi bi-chevron-down" [class.open]="personaOpen"></i>
         </button>
-        <pre class="detail-text" *ngIf="personaOpen">{{ personaSummary }}</pre>
+        <div class="detail-text" *ngIf="personaOpen">
+          <ng-container *ngIf="personaParsed.bulletsFound; else personaPlainText">
+            <ng-container *ngFor="let block of personaParsed.blocks">
+              <p *ngIf="block.kind === 'paragraph'" class="summary-paragraph">{{ block.text }}</p>
+              <ul *ngIf="block.kind === 'list'" class="summary-list">
+                <li *ngFor="let item of block.items">{{ item }}</li>
+              </ul>
+            </ng-container>
+          </ng-container>
+          <ng-template #personaPlainText>
+            <div class="summary-raw">{{ personaSummary }}</div>
+          </ng-template>
+        </div>
       </article>
     </div>
   </div>

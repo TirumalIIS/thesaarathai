@@ -108,9 +108,12 @@ export class NewsfeedComponent {
   }
 
   loadNews(uid: string) {
+    console.log("news endpoint hit")
     this.newsService.NewsFeedData(uid).subscribe({
       next: (res) => {
+        console.log("not hit the news")
         const raw = res.news_recommendations.top_news;
+        console.log("ppppppppppp")
 
         // 🔥 Map API response to articles
         this.allArticles = raw.map((item: any, index: number) => ({

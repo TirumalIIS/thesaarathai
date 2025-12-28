@@ -109,7 +109,7 @@
 
       <h1 class="greeting-title">
           {{ data?.recommendations?.greeting_and_quote?.greeting || 'Good evening' }},
-          <span class="greeting-name">{{ data?.user || 'User' }},
+          <span class="greeting-name">{{ data?.user || 'User' }}
 </span>!
       </h1>
 
@@ -166,7 +166,7 @@
       <div *ngIf="data?.recommendations?.recommendations?.length; else noRecs"
            class="recommendations-container">
 
-          <div class="rec-card fade-step"
+          <!-- <div class="rec-card fade-step"
                *ngFor="let rec of data.recommendations.recommendations; let i = index"
                [style.--delay]="(i * 0.1) + 's'">
 
@@ -179,9 +179,41 @@
               <div class="rec-title">{{ rec.name }}</div>
               <div class="rec-description">{{ rec.benefit }}</div>
               <div class="rec-action">Action Today: {{ rec.action_today }}</div>
+                <div class="rec-link">
+                <a :href="rec.link" target="_blank" rel="noopener">
+                    {{ rec.link }}
+                </a>
+                <span> - {{ rec.name }}</span>
+                </div>
 
-          </div>
-      </div>
+          </div> -->
+            
+          <div class="rec-card fade-step"
+                *ngFor="let rec of data.recommendations.recommendations; let i = index"
+                [style.--delay]="(i * 0.1) + 's'"
+                (click)="navigate(rec.link)">
+
+            <div class="rec-icon"
+                [ngClass]="{ 'blue': i % 3 === 0, 'green': i % 3 === 1, 'pink': i % 3 === 2 }">
+                {{ rec.name.charAt(0) }}
+            </div>
+
+            <div class="rec-type">{{ rec.type }}</div>
+            <div class="rec-title">{{ rec.name }}</div>
+            <div class="rec-description">{{ rec.benefit }}</div>
+            <div class="rec-action">Action Today: {{ rec.action_today }}</div>
+
+            <div class="rec-link">
+                <a [href]="rec.link"
+                target="_blank"
+                rel="noopener"
+                (click)="$event.stopPropagation()">
+                {{ rec.link }}
+                </a>
+            </div>
+            </div>
+
+        </div>
 
       <ng-template #noRecs>
           <div class="quote-box-blue">

@@ -11,6 +11,7 @@ urlpatterns = [
     path('login/', LoginAPIView.as_view(), name='login'), 
     #  path('profile/', UserProfileAPIView.as_view(), name='login'),  
     path('profile/', UserProfileAPIView.as_view(), name='profile'),
+    path('profile/edit/', UserProfileAPIView.as_view(), name='profile-edit'),
     #   path('profiles/', UserProfileAPIView.as_view(), name='profile'), 
     path("chat/", ChatBotAPIView.as_view(), name='chat recommendations'),
     path("news/", NewsRecommendationAPIView.as_view(), name="news recommendations"),

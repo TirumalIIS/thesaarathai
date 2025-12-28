@@ -21,7 +21,10 @@
     <li class="nav-item" routerLinkActive="active">
       <a class="nav-link" routerLink="/newsfeed">News Feed</a>
     </li>
-    
+    <!-- <li class="nav-item" routerLinkActive="active">
+      <a class="nav-link" routerLink="/profile">Profile</a>
+    </li>
+     -->
     
     <li class="nav-item" routerLinkActive="active">
       <a class="nav-link" routerLink="/summarization">Summarizer</a>
@@ -47,8 +50,12 @@
         Welcome, {{ userName }}
       </a>
       <ul class="dropdown-menu">
+        
         <li>
-          <a class="dropdown-item" href="#" (click)="logout()">Logout</a>
+          <a class="dropdown-item" routerLink="/profile">Profile</a>
+        </li>
+        <li>
+          <a class="dropdown-item" href="#" (click)="logout()" style="color: red;">Logout</a>
         </li>
       </ul>
     </div>
