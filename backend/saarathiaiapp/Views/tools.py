@@ -4,35 +4,66 @@ from langchain_classic.tools import tool
 
 GOOGLE_NEWS_BASE = "https://news.google.com/rss/search?q="
 
+
 @tool
-def fetch_dynamic_news(interests: list, hobbies: list, goals: list, occupation: str, location: str) -> list:
+def fetch_dynamic_news(
+    interests: list,
+    hobbies: list,
+    goals: list,
+    occupation: str,
+    location: str
+) -> dict:
     """
-    Fetches news dynamically for categories extracted from user info.
+    Fetch news from Google News RSS and return STRICT schema:
+    {
+        "top_news": [
+            {
+                "date": "",
+                "category": "",
+                "summary": "",
+                "url": ""
+            }
+        ]
+    }
     """
 
+    # ✅ ONLY meaningful categories (avoid junk queries)
     categories = []
     categories.extend(interests or [])
-    categories.extend(hobbies or [])
-    categories.extend(goals or [])
     if occupation:
         categories.append(occupation)
     if location:
         categories.append(location)
 
-    all_articles = []
+    top_news = []
+    seen_urls = set()
 
     for cat in categories:
-        encoded_cat = urllib.parse.quote(cat)
-        url = GOOGLE_NEWS_BASE + encoded_cat
+        query = urllib.parse.quote(cat)
+        url = GOOGLE_NEWS_BASE + query
         feed = feedparser.parse(url)
-        articles = feed.entries[:5]
 
-        for art in articles:
-            all_articles.append({
-                "title": art.title,
-                "url": art.link,
-                "published": getattr(art, "published", ""),
-                "category": cat
+        for entry in feed.entries[:5]:
+            link = entry.get("link")
+            if not link or link in seen_urls:
+                continue
+
+            seen_urls.add(link)
+
+            top_news.append({
+                "date": entry.get("published", ""),
+                "category": cat,
+                "summary": entry.get("title", "").strip(),
+                "url": link
             })
 
-    return all_articles
+    # ✅ SAFETY FALLBACK (never return empty)
+    if not top_news:
+        top_news.append({
+            "date": "",
+            "category": "General",
+            "summary": "Top headlines from Google News",
+            "url": "https://news.google.com"
+        })
+
+    return {"top_news": top_news}
