@@ -2,6 +2,23 @@
 from typing import Any, Dict, List, Optional
 from langchain_core.prompts import PromptTemplate
 
+def language_system_prompt(detected_language: str, transcribed_text: str) -> str:
+    safe_language = (detected_language or "unknown").strip()
+    safe_text = (transcribed_text or "").replace("'", "\\'")
+    return (
+        "You are a multilingual assistant. The user spoke in this language: "
+        f"{safe_language} (from transcribed text: '{safe_text}').\n\n"
+        "RULE: Respond ONLY in the EXACT SAME LANGUAGE as the user's input.\n"
+        "- No English unless user spoke English.\n"
+        "- No translation or mixing languages.\n"
+        "- Use natural conversational tone in user's language.\n"
+        "- If unclear, ask 'మీ భాషలో మళ్లీ చెప్పండి?' (Telugu) or equivalent.\n\n"
+        "Examples:\n"
+        "User (Telugu): 'నమస్కారం' → 'నమస్కారం! ఎలా ఉన్నారు?'\n"
+        "User (Hindi): 'नमस्ते' → 'नमस्ते! कैसे हैं आप?'\n"
+        "User (English): 'Hello' → 'Hello! How are you?'"
+    )
+
 def recommendations_prompt(user_info: Dict[str, Any], greetings: str, current_time: str, plan_mode: str) -> str:
     """Build a clear prompt for personalized recommendations."""
     ordered_fields = [

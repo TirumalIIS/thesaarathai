@@ -10,8 +10,10 @@ class ChatRequestSerializer(serializers.Serializer):
 
     question = serializers.CharField()
     chat_id = serializers.CharField(required=False, allow_blank=True)
+    new_chat = serializers.BooleanField(required=False)
     user_id = serializers.CharField(required=False, allow_blank=True)
     user_info = serializers.DictField(required=False)
+    language = serializers.CharField(required=False, allow_blank=True)
 
     def validate_question(self, value: str) -> str:
         trimmed = value.strip()
@@ -33,3 +35,19 @@ class ChatHistoryQuerySerializer(serializers.Serializer):
 
     user_id = serializers.CharField()
     chat_id = serializers.CharField(required=False, allow_blank=True)
+
+
+
+class ChatAttachmentRequestSerializer(serializers.Serializer):
+    question = serializers.CharField(required=False, allow_blank=True)
+    chat_id = serializers.CharField(required=False, allow_blank=True)
+    new_chat = serializers.BooleanField(required=False)
+    user_id = serializers.CharField(required=False, allow_blank=True)
+    user_info = serializers.JSONField(required=False)
+    language = serializers.CharField(required=False, allow_blank=True)
+
+    def validate(self, attrs):
+        question = (attrs.get("question") or "").strip()
+        if question:
+            attrs["question"] = question
+        return attrs

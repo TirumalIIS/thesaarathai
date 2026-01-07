@@ -63,7 +63,8 @@ class ChatBot:
         self.working_dir = working_dir
         self.cfg = cfg
         self.user_info = user_info or {}
- 
+        self.memory: Optional[ConversationBufferMemory] = None
+
         # Supermemory client (for storing memories)
         self.api_client = Client(api_key=os.getenv("SUPERMEMORY_API_KEY"))
  
@@ -154,6 +155,7 @@ class ChatBot:
             output_key="answer",
             return_messages=True,
         )
+        self.memory = memory
         retrievers = [vs.as_retriever(search_kwargs={"k": self.cfg.retriever_k}) for vs in self.vectorstores]
         combined_retriever = CombinedRetriever(retrievers=retrievers, top_k=self.cfg.top_k)
         prompt_template = PromptTemplate(
@@ -205,11 +207,21 @@ class ChatBot:
                 lines.append(f"{label}: {value}")
  
         return "\n".join(lines)
- 
-    def get_rag_response(self, question: str) -> str:
+
+    def get_rag_response(self, question: str, history: Optional[List[Dict[str, str]]] = None) -> str:
         try:
             if not self.chain:
                 return "RAG chain is not available."
+            if history and self.memory:
+                for message in history:
+                    role = (message or {}).get("role")
+                    content = (message or {}).get("content", "")
+                    if not content:
+                        continue
+                    if role == "user":
+                        self.memory.chat_memory.add_user_message(content)
+                    elif role in {"assistant", "ai", "bot"}:
+                        self.memory.chat_memory.add_ai_message(content)
             profile_block = self._format_user_profile()
             if profile_block:
                 enriched_question = (
